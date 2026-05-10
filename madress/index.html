@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día de la Madre</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ff4d6d, #ffc2d1);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            box-sizing:border-box;
+        }
+
+        .card, .mensaje{
+            background:white;
+            padding:40px;
+            border-radius:25px;
+            text-align:center;
+            width:80%;
+            max-width:600px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            color:#d90429;
+            font-size:40px;
+        }
+
+        h2{
+            color:#ff0a54;
+        }
+
+        p{
+            font-size:20px;
+            color:#444;
+            line-height:1.6;
+        }
+
+        .heart{
+            font-size:70px;
+            animation: latido 1s infinite;
+        }
+
+        @keyframes latido{
+
+            0%{
+                transform:scale(1);
+            }
+
+            50%{
+                transform:scale(1.2);
+            }
+
+            100%{
+                transform:scale(1);
+            }
+
+        }
+
+        button{
+            margin-top:20px;
+            padding:14px 28px;
+            border:none;
+            border-radius:12px;
+            background:#d90429;
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#ff0a54;
+            transform:scale(1.05);
+        }
+
+        #pagina2{
+            display:none;
+            width:95%;
+            max-width:900px;
+            max-height:90vh;
+            overflow-y:auto;
+            padding:30px;
+            box-sizing:border-box;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Página Principal -->
+    <div class="card" id="inicio">
+
+        <div class="heart">💖</div>
+
+        <h1>¡Feliz Día de la Madre!</h1>
+
+        <p>
+            Gracias mami por tu amor, tu paciencia y por estar siempre
+            con nosotros en cada momento de nuestras vidas.
+        </p>
+
+        <button onclick="mostrarPagina()">
+            Ver Mensaje Especial
+        </button>
+
+    </div>
+
+    <!-- Segunda Página -->
+    <div class="mensaje" id="pagina2">
+
+        <h1>🌸 Para la Mejor Mamá 🌸</h1>
+
+        <p>
+           Mami 💖
+
+            No existen palabras suficientes para agradecer todo lo que has hecho por mi. Gracias por cada abrazo, cada consejo, cada desvelo y cada momento en el que estuviste a mi lado. Tu amor ha sido mi mayor fuerza y tu cariño el lugar donde siempre encuentro paz. Eres mi lugar seguro. 
+
+            Eres una mamá increíble , llena de paciencia y amor. Muchas veces no digo todo lo que siento, pero quiero que sepas que admiro todo tu esfuerzo y todo lo que haces cada día por nosotros.
+
+             Gracias por enseñarme a seguir adelante, por apoyarme y por nunca dejarme sola en los momentos difíciles. Todo lo bueno que hay en mí tiene una parte de ti.
+
+            Hoy, en el Día de las Madres, deseo que la vida te regale la misma felicidad y amor que tú das todos los días. Mereces lo mejor del mundo porque eres una mamá maravillosa.
+
+            🌸 Te amo muchísimo mami, feliz Día de las Madres 💖
+
+        </p>
+
+        <p>ATT: NATH</p>
+
+        <p>
+
+            MAMI te quiero eres la mejor, quiero decirte que te amo mucho. Gracias por cuidarme, por abrazarme cuando estoy triste y por hacerme sonreír todos los días. Eres la mejor mamá del mundo y me gusta mucho cuando jugamos y estamos juntos.
+            💖 ¡Te amo mucho mami! 💖
+
+        </p>
+
+        <p>ATT: GABRI</p>
+
+        <button onclick="volverInicio()">
+            Volver
+        </button>
+
+    </div>
+
+    <!-- Música -->
+    <audio id="musica" autoplay loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+
+        function mostrarPagina(){
+            document.getElementById("inicio").style.display = "none";
+            document.getElementById("pagina2").style.display = "block";
+        }
+
+        function volverInicio(){
+            document.getElementById("pagina2").style.display = "none";
+            document.getElementById("inicio").style.display = "block";
+        }
+
+        // Intentar reproducir automáticamente
+        window.onload = function(){
+
+            let audio = document.getElementById("musica");
+
+            audio.play().catch(() => {
+
+                document.body.addEventListener("click", function () {
+                    audio.play();
+                }, { once:true });
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
